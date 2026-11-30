@@ -35,20 +35,6 @@
         "lineCount": 1
       }
     ],
-    "digitalhub_runtime_flower/runtimes/runtime.py": [
-      {
-        "rule": "not-subscriptable",
-        "startColumn": 45,
-        "endColumn": 63,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 65,
-        "endColumn": 73,
-        "lineCount": 1
-      }
-    ],
     "digitalhub_runtime_flower/utils/configuration.py": [
       {
         "rule": "invalid-assignment",

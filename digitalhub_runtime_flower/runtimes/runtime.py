@@ -4,12 +4,14 @@
 
 from __future__ import annotations
 
+import typing
 from collections.abc import Callable
 
 from digitalhub.plugins import Runtime
 from digitalhub.utils.logger.logger import get_logger
 
 from digitalhub_runtime_flower.entities._commons.enums import Actions
+from digitalhub_runtime_flower.entities.run.flower_app_train.spec import RunSpecFlowerAppTrain
 from digitalhub_runtime_flower.utils.configuration import (
     collect_source,
     generate_pyproject_toml,
@@ -18,6 +20,9 @@ from digitalhub_runtime_flower.utils.configuration import (
 )
 from digitalhub_runtime_flower.utils.functions import run_simulation
 from digitalhub_runtime_flower.utils.outputs import build_status
+
+if typing.TYPE_CHECKING:
+    from digitalhub.plugins import Run
 
 logger = get_logger(__file__)
 
@@ -28,7 +33,7 @@ class RuntimeFlower(Runtime):
     """
 
 
-class RuntimeFlowerApp(Runtime):
+class RuntimeFlowerApp(Runtime[RunSpecFlowerAppTrain]):
     """RuntimeFlowerApp class."""
 
     def __init__(self, project: str) -> None:
@@ -38,13 +43,13 @@ class RuntimeFlowerApp(Runtime):
 
         self._git_source: bool = False
 
-    def run(self, run: dict) -> dict:
+    def run(self, run: Run[RunSpecFlowerAppTrain]) -> dict:
         """
         Run function.
 
         Parameters
         ----------
-        run : dict
+        run : Run
             The run.
 
         Returns
@@ -57,16 +62,18 @@ class RuntimeFlowerApp(Runtime):
         executable = self._get_executable(action)
 
         logger.info("Starting task.")
-        spec = run.get("spec")
+        spec = run.spec
+        if spec.fab_source is None:
+            raise RuntimeError("The run has no fab_source.")
 
         logger.info("Configure execution.")
-        run_args = self._configure_execution(spec["fab_source"], spec.get("parameters"))
+        run_args = self._configure_execution(spec.fab_source, spec.parameters)
 
         logger.info("Executing run.")
         self._execute(executable, self.runtime_dir, run_args)
 
         logger.info("Building status.")
-        status = build_status(run["id"])
+        status = build_status(run.id)
 
         logger.info("Task completed, returning run status.")
         return status
