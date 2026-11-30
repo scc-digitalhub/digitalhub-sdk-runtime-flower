@@ -43,7 +43,7 @@ def new_function_flower_server(
     )
     ```
     """
-    return new_function(
+    function = new_function(
         project=project,
         name=name,
         kind=EntityKinds.FUNCTION_FLOWER_SERVER.value,
@@ -56,3 +56,4 @@ def new_function_flower_server(
         base_image=base_image,
         requirements=requirements,
     )
+    return typing.cast("FunctionFlowerBuild", function)

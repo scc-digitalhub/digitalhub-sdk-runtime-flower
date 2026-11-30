@@ -23,14 +23,6 @@
         "lineCount": 1
       }
     ],
-    "digitalhub_runtime_flower/entities/function/flower_app/crud.py": [
-      {
-        "rule": "invalid-explicit-return",
-        "startColumn": 11,
-        "endColumn": 5,
-        "lineCount": 21
-      }
-    ],
     "digitalhub_runtime_flower/entities/function/flower_app/utils.py": [
       {
         "rule": "invalid-assignment",
@@ -49,22 +41,6 @@
         "startColumn": 21,
         "endColumn": 48,
         "lineCount": 1
-      }
-    ],
-    "digitalhub_runtime_flower/entities/function/flower_client/crud.py": [
-      {
-        "rule": "invalid-explicit-return",
-        "startColumn": 11,
-        "endColumn": 5,
-        "lineCount": 13
-      }
-    ],
-    "digitalhub_runtime_flower/entities/function/flower_server/crud.py": [
-      {
-        "rule": "invalid-explicit-return",
-        "startColumn": 11,
-        "endColumn": 5,
-        "lineCount": 13
       }
     ],
     "digitalhub_runtime_flower/entities/run/flower_app_train/entity.py": [

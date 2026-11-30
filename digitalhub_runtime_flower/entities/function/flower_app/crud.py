@@ -57,7 +57,7 @@ def new_function_flower_app(
     if server_code is not None and server_src is not None:
         raise ValueError("Only one of 'server_code' or 'server_src' can be provided.")
 
-    return new_function(
+    function = new_function(
         project=project,
         name=name,
         kind=EntityKinds.FUNCTION_FLOWER_APP.value,
@@ -78,3 +78,4 @@ def new_function_flower_app(
         base_image=base_image,
         requirements=requirements,
     )
+    return typing.cast("FunctionFlower", function)
