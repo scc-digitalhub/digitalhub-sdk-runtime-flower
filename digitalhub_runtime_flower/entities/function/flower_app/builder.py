@@ -10,7 +10,7 @@ from digitalhub_runtime_flower.entities.function._base.entity import FunctionFlo
 from digitalhub_runtime_flower.entities.function.flower_app.utils import source_check, source_post_check
 
 
-class FunctionFlowerAppBaseBuilder(FunctionBuilder):
+class FunctionFlowerAppBaseBuilder(FunctionBuilder[FunctionFlower]):
     """
     Base of the flower-app function builder: checks the FAB source.
     """

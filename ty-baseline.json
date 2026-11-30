@@ -1,20 +1,6 @@
 {
   "version": 0,
   "files": {
-    "digitalhub_runtime_flower/entities/function/flower_app/builder.py": [
-      {
-        "rule": "invalid-argument-type",
-        "startColumn": 33,
-        "endColumn": 36,
-        "lineCount": 1
-      },
-      {
-        "rule": "invalid-argument-type",
-        "startColumn": 33,
-        "endColumn": 39,
-        "lineCount": 1
-      }
-    ],
     "digitalhub_runtime_flower/entities/function/flower_app/utils.py": [
       {
         "rule": "invalid-assignment",
