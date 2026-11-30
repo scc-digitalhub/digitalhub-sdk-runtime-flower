@@ -71,13 +71,13 @@ class RuntimeFlowerApp(Runtime):
         logger.info("Task completed, returning run status.")
         return status
 
-    def _get_executable(self, action: Actions) -> Callable:
+    def _get_executable(self, action: str) -> Callable:
         """
         Get executable function based on action.
 
         Parameters
         ----------
-        action : Actions
+        action : str
             The action to get the executable for.
 
         Returns
@@ -115,19 +115,3 @@ class RuntimeFlowerApp(Runtime):
             generate_pyproject_toml(self.runtime_dir, **params)
             return ""
         return prepare_run_parameters(parameters)
-
-    def _collect_outputs(self, results: str) -> dict:
-        """
-        Collect outputs from execution.
-
-        Parameters
-        ----------
-        results : dict
-            The results from execution.
-
-        Returns
-        -------
-        dict
-            The collected outputs.
-        """
-        return results
