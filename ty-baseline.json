@@ -1,14 +1,6 @@
 {
   "version": 0,
   "files": {
-    "digitalhub_runtime_flower/entities/function/_base/entity.py": [
-      {
-        "rule": "incompatible-mutable-override",
-        "startColumn": 8,
-        "endColumn": 17,
-        "lineCount": 1
-      }
-    ],
     "digitalhub_runtime_flower/entities/function/flower_app/builder.py": [
       {
         "rule": "invalid-argument-type",
@@ -40,14 +32,6 @@
         "rule": "invalid-assignment",
         "startColumn": 21,
         "endColumn": 48,
-        "lineCount": 1
-      }
-    ],
-    "digitalhub_runtime_flower/entities/run/flower_app_train/entity.py": [
-      {
-        "rule": "incompatible-mutable-override",
-        "startColumn": 8,
-        "endColumn": 17,
         "lineCount": 1
       }
     ],

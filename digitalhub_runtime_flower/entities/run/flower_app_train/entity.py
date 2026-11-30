@@ -4,18 +4,12 @@
 
 from __future__ import annotations
 
-from digitalhub.plugins import LocalExecutionRunMixin, Run, RunStatus
+from digitalhub.plugins import LocalExecutionRunMixin, Run
 
 from digitalhub_runtime_flower.entities.run.flower_app_train.spec import RunSpecFlowerAppTrain
 
 
-class RunFlowerAppTrain(LocalExecutionRunMixin, Run):
+class RunFlowerAppTrain(LocalExecutionRunMixin, Run[RunSpecFlowerAppTrain]):
     """
     RunFlowerAppTrain class.
     """
-
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
-
-        self.spec: RunSpecFlowerAppTrain
-        self.status: RunStatus

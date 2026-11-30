@@ -4,21 +4,15 @@
 
 from __future__ import annotations
 
-from digitalhub.plugins import ExecutableBuildMixin, Function, Status, parse_requirements
+from digitalhub.plugins import ExecutableBuildMixin, Function, parse_requirements
 
 from digitalhub_runtime_flower.entities.function._base.spec import FunctionSpecFlower
 
 
-class FunctionFlower(Function):
+class FunctionFlower(Function[FunctionSpecFlower]):
     """
     FunctionFlower class.
     """
-
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
-
-        self.spec: FunctionSpecFlower
-        self.status: Status
 
     def _post_create_hook_before_save(self) -> None:
         """
