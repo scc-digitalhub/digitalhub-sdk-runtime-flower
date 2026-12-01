@@ -44,16 +44,6 @@ class FunctionFlowerAppBaseBuilder(FunctionBuilder[FunctionFlower]):
     def from_dict(self, obj: dict) -> FunctionFlower:
         """
         Create a new object from dictionary.
-
-        Parameters
-        ----------
-        obj : dict
-            Dictionary to create object from.
-
-        Returns
-        -------
-        FunctionFlower
-            Object instance.
         """
         entity = super().from_dict(obj)
         return source_post_check(entity)
@@ -61,16 +51,6 @@ class FunctionFlowerAppBaseBuilder(FunctionBuilder[FunctionFlower]):
     def _parse_dict(self, obj: dict) -> dict:
         """
         Get dictionary and parse it to a valid entity dictionary.
-
-        Parameters
-        ----------
-        obj : dict
-            Dictionary to parse.
-
-        Returns
-        -------
-        dict
-            A dictionary containing the attributes of the entity instance.
         """
         # Look for source in spec
         if spec_dict := obj.get("spec", {}):

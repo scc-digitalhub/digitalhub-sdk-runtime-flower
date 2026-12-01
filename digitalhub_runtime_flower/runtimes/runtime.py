@@ -46,16 +46,6 @@ class RuntimeFlowerApp(Runtime[RunSpecFlowerAppTrain]):
     def run(self, run: Run[RunSpecFlowerAppTrain]) -> dict:
         """
         Run function.
-
-        Parameters
-        ----------
-        run : Run
-            The run.
-
-        Returns
-        -------
-        dict
-            Status of the executed run.
         """
         logger.info("Validating task.")
         action = self._validate_task(run)
@@ -81,16 +71,6 @@ class RuntimeFlowerApp(Runtime[RunSpecFlowerAppTrain]):
     def _get_executable(self, action: str) -> Callable:
         """
         Get executable function based on action.
-
-        Parameters
-        ----------
-        action : str
-            The action to get the executable for.
-
-        Returns
-        -------
-        Callable
-            The executable function.
         """
         if Actions(action) == Actions.TRAIN:
             return run_simulation
@@ -99,18 +79,6 @@ class RuntimeFlowerApp(Runtime[RunSpecFlowerAppTrain]):
     def _configure_execution(self, fab_source: dict, parameters: dict | None = None) -> str:
         """
         Configure execution environment.
-
-        Parameters
-        ----------
-        fab_source : dict
-            The Flower Application source code.
-        parameters : dict
-            Additional parameters for configuration.
-
-        Returns
-        -------
-        str
-            The run arguments.
         """
         self._git_source = collect_source(self.runtime_dir, fab_source)
 

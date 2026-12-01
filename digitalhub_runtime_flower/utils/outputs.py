@@ -13,16 +13,6 @@ logger = get_logger(__file__)
 def build_status(output: str) -> dict:
     """
     Build status of the executed run.
-
-    Parameters
-    ----------
-    output : str
-        The output of the flower simulation.
-
-    Returns
-    -------
-    dict
-        Status of the executed run.
     """
     try:
         return {

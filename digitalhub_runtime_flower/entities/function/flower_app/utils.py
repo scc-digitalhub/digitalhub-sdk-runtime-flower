@@ -17,17 +17,7 @@ if typing.TYPE_CHECKING:
 
 def source_check(**kwargs) -> dict:
     """
-    Check source code.
-
-    Parameters
-    ----------
-    **kwargs
-        Keyword arguments.
-
-    Returns
-    -------
-    dict
-        Checked source.
+    Build the ``fab_source`` of a flower-app function from the source arguments.
     """
     fab_source: dict = kwargs.pop("fab_source", None)
     git_source: str = kwargs.pop("git_source", None)
@@ -79,29 +69,7 @@ def _check_params(
     server_base64: str | None = None,
 ) -> dict:
     """
-    Check source code.
-
-    Parameters
-    ----------
-    git_source : str | None
-        Github repository URL.
-    client_code : str | None
-        Client application str source code.
-    server_code : str | None
-        Server application str source code.
-    clientapp : str | None
-        Local client application path.
-    serverapp : str | None
-        Local server application path.
-    clientbase64 : str | None
-        Client application base64.
-    serverbase64 : str | None
-        Server application base64.
-
-    Returns
-    -------
-    dict
-        Checked source.
+    Check the source arguments and return the FAB source, with the client and server code in base64.
     """
 
     # Validate inputs
@@ -151,29 +119,14 @@ def _check_params(
 
 def source_post_check(exec: FunctionFlower) -> FunctionFlower:
     """
-    Post check source.
-
-    Parameters
-    ----------
-    exec : FunctionFlower
-        Executable.
-
-    Returns
-    -------
-    FunctionFlower
-        Updated executable.
+    Return the function unchanged: flower-app has no check after creation.
     """
     return exec
 
 
 def _valid_src(src: str | None, src_type: str) -> None:
     """
-    Validate source.
-
-    Parameters
-    ----------
-    src : str
-        Source.
+    Check that a source path, if given, is an existing local file.
     """
     if src is None:
         return
@@ -192,23 +145,7 @@ def _encode_source(
     base64: str | None = None,
 ) -> str:
     """
-    Encode source.
-
-    Parameters
-    ----------
-    msg : str
-        Error message.
-    src : str
-        Source path.
-    code : str | None
-        Source code.
-    base64 : str | None
-        Base64 encoded source.
-
-    Returns
-    -------
-    str
-        Encoded source.
+    Return the code in base64, taken from ``src``, else ``code``, else ``base64``.
     """
     # Precedence code > src > base64
     if src is not None:

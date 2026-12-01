@@ -19,18 +19,6 @@ from digitalhub.utils.io_utils import write_text
 def collect_source(root: Path, fab_source: dict) -> bool:
     """
     Collect source files for Flower Application.
-
-    Parameters
-    ----------
-    root : Path
-        The runtime directory root.
-    fab_source : dict
-        The Flower Application source code.
-
-    Returns
-    -------
-    bool
-        True if the source is collected from a git repository, False otherwise.
     """
     source: str = fab_source.get("source")
     if source is not None:
@@ -61,20 +49,6 @@ def prepare_toml_parameters(
 ) -> dict:
     """
     Prepare parameters file for Flower Application.
-
-    Parameters
-    ----------
-    parameters : dict[str, Any]
-        The Flower Application parameters.
-    server_app : str
-        Local server application path.
-    client_app : str
-        Local client application path.
-
-    Returns
-    -------
-    dict
-        The prepared parameters.
     """
     params = {}
     params["name"] = parameters.pop("name", "flower-app")
@@ -107,16 +81,6 @@ def prepare_toml_parameters(
 def prepare_run_parameters(parameters: dict[str, Any]) -> str:
     """
     Prepare parameters for Flower Application.
-
-    Parameters
-    ----------
-    parameters : dict[str, Any]
-        The Flower Application parameters.
-
-    Returns
-    -------
-    str
-        The prepared parameters.
     """
     args = ""
 
@@ -154,31 +118,6 @@ def generate_pyproject_toml(
 ) -> None:
     """
     Generate pyproject.toml content for Flower Simulation.
-
-    Parameters
-    ----------
-    root : Path
-        The runtime directory root.
-    name : str | None
-        The application name.
-    version : str | None
-        The application version.
-    description : str | None
-        The application description.
-    publisher : str | None
-        The application publisher.
-    dependencies : list[str] | None
-        The application dependencies.
-    packages : list[str] | None
-        The application packages.
-    server_app : str | None
-        Local server application path.
-    client_app : str | None
-        Local client application path.
-    config : dict[str, Any] | None
-        The application configuration.
-    federation_configs : dict[str, dict[str, Any]] | None
-        The federations configuration.
     """
     pyproject = root / "pyproject.toml"
     toml_parts = "\n".join(
