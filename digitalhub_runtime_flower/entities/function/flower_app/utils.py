@@ -100,19 +100,18 @@ def _check_params(
     if server_app is not None:
         fab_source["serverapp"] = server_app
 
-    fab_source["clientbase64"] = _encode_source(
-        msg="client_src or client_code",
-        src=client_src,
-        code=client_code,
-        base64=client_base64,
-    )
+    # A git source holds the code, so the apps' code is optional with it.
+    client_base64 = _encode_source(src=client_src, code=client_code, base64=client_base64)
+    if client_base64 is not None:
+        fab_source["clientbase64"] = client_base64
+    elif git_source is None:
+        raise EntityError("Either client_src or client_code must be provided.")
 
-    fab_source["serverbase64"] = _encode_source(
-        msg="server_src or server_code",
-        src=server_src,
-        code=server_code,
-        base64=server_base64,
-    )
+    server_base64 = _encode_source(src=server_src, code=server_code, base64=server_base64)
+    if server_base64 is not None:
+        fab_source["serverbase64"] = server_base64
+    elif git_source is None:
+        raise EntityError("Either server_src or server_code must be provided.")
 
     return fab_source
 
@@ -139,19 +138,15 @@ def _valid_src(src: str | None, src_type: str) -> None:
 
 
 def _encode_source(
-    msg: str,
     src: str | None = None,
     code: str | None = None,
     base64: str | None = None,
-) -> str:
+) -> str | None:
     """
-    Return the code in base64, taken from ``src``, else ``code``, else ``base64``.
+    Return the code in base64, taken from ``code``, else ``src``, else ``base64``, or None.
     """
-    # Precedence code > src > base64
-    if src is not None:
-        return encode_source(src)
     if code is not None:
         return encode_string(code)
-    if base64 is not None:
-        return base64
-    raise EntityError(f"Either {msg} must be provided.")
+    if src is not None:
+        return encode_source(src)
+    return base64
