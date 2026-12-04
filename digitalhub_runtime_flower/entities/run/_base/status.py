@@ -19,3 +19,4 @@ class RunStatusFlowerBuild(RunStatus):
     """Status shared by Flower build runs."""
 
     outputs: dict | None = None
+    build: dict | None = None

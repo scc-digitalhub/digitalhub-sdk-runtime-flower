@@ -119,3 +119,10 @@ def test_flower_runtime_spec_mixins_have_one_owner():
         registry.get_entity_builder(EntityKinds.RUN_FLOWER_SERVER_BUILD.value).ENTITY_STATUS_CLASS
         is RunStatusFlowerBuild
     )
+
+
+@pytest.mark.parametrize("kind", [EntityKinds.RUN_FLOWER_SERVER_BUILD, EntityKinds.RUN_FLOWER_CLIENT_BUILD])
+def test_build_run_status_declares_what_core_writes_after_the_build(kind) -> None:
+    status_cls = registry.get_entity_builder(kind.value).ENTITY_STATUS_CLASS
+
+    assert {"outputs", "build"} <= set(status_cls.model_fields)
