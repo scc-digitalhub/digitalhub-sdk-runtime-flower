@@ -16,8 +16,8 @@ def source_check(**kwargs) -> dict:
     Build the ``fab_source`` of a flower-app function from the source arguments.
 
     A ``fab_source`` replaces ``git_source``, ``client_app`` and ``server_app``. The code of each
-    app is taken from ``*_code``, else ``*_src``, else the base64 of ``fab_source``; a git source
-    holds the code, so the apps' code is optional with it.
+    app is taken from ``*_code`` or ``*_src``, never both, else the base64 of ``fab_source``; a git
+    source holds the code, so the apps' code is optional with it.
     """
     fab_source: dict | None = kwargs.pop("fab_source", None)
     git_source: str | None = kwargs.pop("git_source", None)
@@ -27,6 +27,10 @@ def source_check(**kwargs) -> dict:
     server_src: str | None = kwargs.pop("server_src", None)
     client_app: str | None = kwargs.pop("client_app", None)
     server_app: str | None = kwargs.pop("server_app", None)
+    if client_code is not None and client_src is not None:
+        raise EntityError("Only one of 'client_code' or 'client_src' can be provided.")
+    if server_code is not None and server_src is not None:
+        raise EntityError("Only one of 'server_code' or 'server_src' can be provided.")
     client_base64 = None
     server_base64 = None
     if fab_source is not None:

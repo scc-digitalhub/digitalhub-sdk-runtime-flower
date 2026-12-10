@@ -1,5 +1,6 @@
 import pytest
 from digitalhub.factory.registry import registry
+from digitalhub.utils.exceptions import EntityError
 from digitalhub.utils.generic_utils import encode_string
 
 from digitalhub_runtime_flower.entities._commons.enums import EntityKinds
@@ -31,19 +32,19 @@ def test_flower_app_with_a_git_source_alone_is_read_back():
     assert function.spec.fab_source.source == GIT_SOURCE
 
 
-def test_flower_app_takes_the_code_before_the_source_file(tmp_path):
-    client_src = tmp_path / "client.py"
-    client_src.write_text("from file")
+@pytest.mark.parametrize("app", ["client", "server"])
+def test_flower_app_takes_the_code_or_the_source_file_not_both(tmp_path, app):
+    src = tmp_path / f"{app}.py"
+    src.write_text("from file")
 
-    function = _build(
-        client_app="client:app",
-        server_app="server:app",
-        client_code="from code",
-        client_src=str(client_src),
-        server_code="server",
-    )
-
-    assert function.spec.fab_source.clientbase64 == encode_string("from code")
+    with pytest.raises(EntityError, match=f"Only one of '{app}_code' or '{app}_src' can be provided"):
+        _build(
+            client_app="client:app",
+            server_app="server:app",
+            client_code="client",
+            server_code="server",
+            **{f"{app}_src": str(src)},
+        )
 
 
 def test_collect_source_writes_the_apps_code(tmp_path):
