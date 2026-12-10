@@ -3,7 +3,7 @@ from digitalhub.factory.registry import registry
 from digitalhub.utils.generic_utils import encode_string
 
 from digitalhub_runtime_flower.entities._commons.enums import EntityKinds
-from digitalhub_runtime_flower.utils.configuration import collect_source, prepare_toml_parameters
+from digitalhub_runtime_flower.utils.configuration import collect_source, generate_pyproject_toml
 
 GIT_SOURCE = "git+https://example.com/group/repo.git"
 
@@ -59,13 +59,14 @@ def test_collect_source_needs_the_code_of_both_apps(tmp_path):
         collect_source(tmp_path, {"clientbase64": encode_string("client")})
 
 
-def test_toml_parameters_take_the_app_names():
-    params = prepare_toml_parameters({}, {"clientapp": "client:app", "serverapp": "pkg.server:server_app"})
+def test_pyproject_takes_the_app_names(tmp_path):
+    generate_pyproject_toml(tmp_path, {}, {"clientapp": "client:app", "serverapp": "pkg.server:server_app"})
 
-    assert params["client_app"] == "app"
-    assert params["server_app"] == "server_app"
+    lines = (tmp_path / "pyproject.toml").read_text().splitlines()
+    assert 'clientapp = "client:app"' in lines
+    assert 'serverapp = "server:server_app"' in lines
 
 
-def test_toml_parameters_need_both_apps():
+def test_pyproject_needs_both_apps(tmp_path):
     with pytest.raises(RuntimeError, match="no serverapp or clientapp"):
-        prepare_toml_parameters({}, {"clientapp": "client:app"})
+        generate_pyproject_toml(tmp_path, {}, {"clientapp": "client:app"})

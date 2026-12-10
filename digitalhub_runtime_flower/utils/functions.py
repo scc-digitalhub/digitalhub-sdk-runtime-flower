@@ -4,15 +4,12 @@
 
 from __future__ import annotations
 
-import os
+import subprocess
 from pathlib import Path
 
 
-def run_simulation(root: Path, run_args: str) -> None:
+def run_simulation(root: Path, run_args: list[str]) -> None:
     """
-    Run a local simulation.
+    Run a local simulation; raise if ``flwr`` fails.
     """
-    current_dir = os.getcwd()
-    os.chdir(root)
-    os.system(f"flwr run {run_args}")
-    os.chdir(current_dir)
+    subprocess.run(["flwr", "run", *run_args], cwd=root, check=True)

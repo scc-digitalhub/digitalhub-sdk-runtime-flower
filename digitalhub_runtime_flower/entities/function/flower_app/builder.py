@@ -7,7 +7,7 @@ from __future__ import annotations
 from digitalhub.plugins import FunctionBuilder
 
 from digitalhub_runtime_flower.entities.function._base.entity import FunctionFlower
-from digitalhub_runtime_flower.entities.function.flower_app.utils import source_check, source_post_check
+from digitalhub_runtime_flower.entities.function.flower_app.utils import source_check
 
 
 class FunctionFlowerAppBaseBuilder(FunctionBuilder[FunctionFlower]):
@@ -28,7 +28,7 @@ class FunctionFlowerAppBaseBuilder(FunctionBuilder[FunctionFlower]):
         **kwargs,
     ) -> FunctionFlower:
         kwargs = source_check(**kwargs)
-        obj = super().build(
+        return super().build(
             kind=kind,
             project=project,
             name=name,
@@ -39,23 +39,12 @@ class FunctionFlowerAppBaseBuilder(FunctionBuilder[FunctionFlower]):
             embedded=embedded,
             **kwargs,
         )
-        return source_post_check(obj)
-
-    def from_dict(self, obj: dict) -> FunctionFlower:
-        """
-        Create a new object from dictionary.
-        """
-        entity = super().from_dict(obj)
-        return source_post_check(entity)
 
     def _parse_dict(self, obj: dict) -> dict:
         """
         Get dictionary and parse it to a valid entity dictionary.
         """
-        # Look for source in spec
-        if spec_dict := obj.get("spec", {}):
-            # Check source
-            fab_source = spec_dict.get("fab_source", {})
-            if fab_source:
-                spec_dict["fab_source"] = source_check(fab_source=fab_source)["fab_source"]
+        spec_dict = obj.get("spec") or {}
+        if fab_source := spec_dict.get("fab_source"):
+            spec_dict["fab_source"] = source_check(fab_source=fab_source)["fab_source"]
         return super()._parse_dict(obj)

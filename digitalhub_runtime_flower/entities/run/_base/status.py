@@ -7,14 +7,6 @@ from __future__ import annotations
 from digitalhub.plugins import RunStatus
 
 
-class RunStatusFlowerRun(RunStatus):
-    """
-    RunStatusFlowerRun status.
-    """
-
-    flwr_run_id: str | None = None
-
-
 class RunStatusFlowerBuild(RunStatus):
     """Status shared by Flower build runs."""
 

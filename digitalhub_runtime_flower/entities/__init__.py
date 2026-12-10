@@ -42,7 +42,6 @@ from digitalhub_runtime_flower.entities.task.flower_server_deploy.spec import Ta
 # Imported on first use: the entities register even when the runtime cannot be
 # imported, and the import error is reported when a run executes locally.
 RUNTIME_FLOWER_APP_BUILDER = "digitalhub_runtime_flower.runtimes.builder:RuntimeFlowerAppBuilder"
-RUNTIME_FLOWER_BUILDER = "digitalhub_runtime_flower.runtimes.builder:RuntimeFlowerBuilder"
 
 flower_app = ExecFamily(
     executable=BuilderDef(
@@ -107,7 +106,6 @@ flower_server = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_FLOWER_BUILDER,
 )
 
 flower_client = ExecFamily(
@@ -153,7 +151,6 @@ flower_client = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_FLOWER_BUILDER,
 )
 
 entity_plugins = (

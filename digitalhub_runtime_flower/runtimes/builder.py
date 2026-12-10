@@ -6,16 +6,10 @@ from __future__ import annotations
 
 from digitalhub.plugins import RuntimeBuilder
 
-from digitalhub_runtime_flower.runtimes.runtime import RuntimeFlower, RuntimeFlowerApp
-
-
-class RuntimeFlowerBuilder(RuntimeBuilder):
-    """RuntaimeFlowerBuilder class."""
-
-    RUNTIME_CLASS = RuntimeFlower
+from digitalhub_runtime_flower.runtimes.runtime import RuntimeFlowerApp
 
 
 class RuntimeFlowerAppBuilder(RuntimeBuilder):
-    """RuntaimeFlowerAppBuilder class."""
+    """RuntimeFlowerAppBuilder class."""
 
     RUNTIME_CLASS = RuntimeFlowerApp
