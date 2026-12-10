@@ -19,14 +19,14 @@ def source_check(**kwargs) -> dict:
     """
     Build the ``fab_source`` of a flower-app function from the source arguments.
     """
-    fab_source: dict = kwargs.pop("fab_source", None)
-    git_source: str = kwargs.pop("git_source", None)
-    client_code: str = kwargs.pop("client_code", None)
-    server_code: str = kwargs.pop("server_code", None)
-    client_src: str = kwargs.pop("client_src", None)
-    server_src: str = kwargs.pop("server_src", None)
-    client_app: str = kwargs.pop("client_app", None)
-    server_app: str = kwargs.pop("server_app", None)
+    fab_source: dict | None = kwargs.pop("fab_source", None)
+    git_source: str | None = kwargs.pop("git_source", None)
+    client_code: str | None = kwargs.pop("client_code", None)
+    server_code: str | None = kwargs.pop("server_code", None)
+    client_src: str | None = kwargs.pop("client_src", None)
+    server_src: str | None = kwargs.pop("server_src", None)
+    client_app: str | None = kwargs.pop("client_app", None)
+    server_app: str | None = kwargs.pop("server_app", None)
 
     client_base64 = None
     server_base64 = None

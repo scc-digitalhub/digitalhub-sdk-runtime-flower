@@ -1,7 +1,9 @@
+import pytest
 from digitalhub.factory.registry import registry
 from digitalhub.utils.generic_utils import encode_string
 
 from digitalhub_runtime_flower.entities._commons.enums import EntityKinds
+from digitalhub_runtime_flower.utils.configuration import collect_source, prepare_toml_parameters
 
 GIT_SOURCE = "git+https://example.com/group/repo.git"
 
@@ -42,3 +44,28 @@ def test_flower_app_takes_the_code_before_the_source_file(tmp_path):
     )
 
     assert function.spec.fab_source.clientbase64 == encode_string("from code")
+
+
+def test_collect_source_writes_the_apps_code(tmp_path):
+    fab_source = {"clientbase64": encode_string("client"), "serverbase64": encode_string("server")}
+
+    assert collect_source(tmp_path, fab_source) is False
+    assert (tmp_path / "client.py").read_text() == "client"
+    assert (tmp_path / "server.py").read_text() == "server"
+
+
+def test_collect_source_needs_the_code_of_both_apps(tmp_path):
+    with pytest.raises(RuntimeError, match="no clientbase64 or serverbase64"):
+        collect_source(tmp_path, {"clientbase64": encode_string("client")})
+
+
+def test_toml_parameters_take_the_app_names():
+    params = prepare_toml_parameters({}, {"clientapp": "client:app", "serverapp": "pkg.server:server_app"})
+
+    assert params["client_app"] == "app"
+    assert params["server_app"] == "server_app"
+
+
+def test_toml_parameters_need_both_apps():
+    with pytest.raises(RuntimeError, match="no serverapp or clientapp"):
+        prepare_toml_parameters({}, {"clientapp": "client:app"})

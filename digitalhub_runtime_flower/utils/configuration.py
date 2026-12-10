@@ -20,12 +20,16 @@ def collect_source(root: Path, fab_source: dict) -> bool:
     """
     Collect source files for Flower Application.
     """
-    source: str = fab_source.get("source")
+    source = fab_source.get("source")
     if source is not None:
         clone_repository(root, source.removeprefix("git+"))
         return True
-    write_text(root / "client.py", decode_base64_string(fab_source.get("clientbase64")))
-    write_text(root / "server.py", decode_base64_string(fab_source.get("serverbase64")))
+    client_base64 = fab_source.get("clientbase64")
+    server_base64 = fab_source.get("serverbase64")
+    if client_base64 is None or server_base64 is None:
+        raise RuntimeError("The fab_source has no clientbase64 or serverbase64.")
+    write_text(root / "client.py", decode_base64_string(client_base64))
+    write_text(root / "server.py", decode_base64_string(server_base64))
     return False
 
 
@@ -57,8 +61,12 @@ def prepare_toml_parameters(
     params["publisher"] = parameters.pop("publisher", "digitalhub-runtime-flower")
     params["dependencies"] = ", ".join([f'"{dep}"' for dep in parameters.pop("dependencies", [])])
     params["packages"] = ", ".join([f'"{pkg}"' for pkg in parameters.pop("packages", [])])
-    params["server_app"] = fab_source.get("serverapp").split(":")[-1]
-    params["client_app"] = fab_source.get("clientapp").split(":")[-1]
+    server_app = fab_source.get("serverapp")
+    client_app = fab_source.get("clientapp")
+    if server_app is None or client_app is None:
+        raise RuntimeError("The fab_source has no serverapp or clientapp.")
+    params["server_app"] = server_app.split(":")[-1]
+    params["client_app"] = client_app.split(":")[-1]
 
     # Configuration
     config_lines = []

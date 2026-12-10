@@ -1,45 +1,4 @@
 {
   "version": 0,
-  "files": {
-    "digitalhub_runtime_flower/entities/function/flower_app/utils.py": [
-      {
-        "rule": "invalid-assignment",
-        "startColumn": 21,
-        "endColumn": 45,
-        "lineCount": 1
-      },
-      {
-        "rule": "invalid-assignment",
-        "startColumn": 21,
-        "endColumn": 48,
-        "lineCount": 1
-      },
-      {
-        "rule": "invalid-assignment",
-        "startColumn": 21,
-        "endColumn": 48,
-        "lineCount": 1
-      }
-    ],
-    "digitalhub_runtime_flower/utils/configuration.py": [
-      {
-        "rule": "invalid-assignment",
-        "startColumn": 18,
-        "endColumn": 42,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 27,
-        "endColumn": 60,
-        "lineCount": 1
-      },
-      {
-        "rule": "missing-union-attribute",
-        "startColumn": 27,
-        "endColumn": 60,
-        "lineCount": 1
-      }
-    ]
-  }
+  "files": {}
 }
