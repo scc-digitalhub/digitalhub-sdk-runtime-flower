@@ -4,10 +4,10 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel
+from digitalhub.plugins import SectionModel
 
 
-class FABSource(BaseModel):
+class FABSource(SectionModel):
     """
     FABModel for Flower Application Bundle.
     """
