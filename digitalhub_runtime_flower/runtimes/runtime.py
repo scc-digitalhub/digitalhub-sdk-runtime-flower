@@ -4,7 +4,10 @@
 
 from __future__ import annotations
 
+import shutil
+import tempfile
 import typing
+from pathlib import Path
 
 from digitalhub.plugins import Runtime, State, get_logger
 
@@ -26,13 +29,9 @@ logger = get_logger(__file__)
 class RuntimeFlowerApp(Runtime[RunSpecFlowerAppTrain]):
     """RuntimeFlowerApp class."""
 
-    def __init__(self, project: str) -> None:
-        super().__init__(project)
-        self.runtime_dir = self._working_dir("runtime_flower")
-
     def run(self, run: Run[RunSpecFlowerAppTrain]) -> dict:
         """
-        Run function.
+        Run the simulation in a directory of the run, then remove it.
         """
         logger.info("Validating task.")
         action = self._validate_task(run)
@@ -46,14 +45,18 @@ class RuntimeFlowerApp(Runtime[RunSpecFlowerAppTrain]):
 
         logger.info("Configure execution.")
         parameters = dict(spec.parameters or {})
-        if collect_source(self.runtime_dir, spec.fab_source):
-            run_args = prepare_run_parameters(parameters)
-        else:
-            generate_pyproject_toml(self.runtime_dir, parameters, spec.fab_source)
-            run_args = []
+        run_dir = Path(tempfile.mkdtemp(prefix="runtime_flower_"))
+        try:
+            if collect_source(run_dir, spec.fab_source):
+                run_args = prepare_run_parameters(parameters)
+            else:
+                generate_pyproject_toml(run_dir, parameters, spec.fab_source)
+                run_args = []
 
-        logger.info("Executing run.")
-        self._execute(run_simulation, self.runtime_dir, run_args)
+            logger.info("Executing run.")
+            self._execute(run_simulation, run_dir, run_args)
+        finally:
+            shutil.rmtree(run_dir, ignore_errors=True)
 
         logger.info("Task completed, returning run status.")
         return {"state": State.COMPLETED.value}

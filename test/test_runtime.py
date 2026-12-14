@@ -3,10 +3,14 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import os
+from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 
+import digitalhub.stores.session as session_module
 import pytest
 from digitalhub.plugins import Runtime
+from digitalhub.stores.session import Session
 from digitalhub.utils.generic_utils import encode_string
 
 from digitalhub_runtime_flower.runtimes.runtime import RuntimeFlowerApp
@@ -22,19 +26,29 @@ GIT_SOURCE = {"source": "git+https://example.com/group/repo.git"}
 
 
 @pytest.fixture
-def runtime(tmp_path, monkeypatch):
-    monkeypatch.setattr(Runtime, "_working_dir", lambda self, name: tmp_path)
+def project_root(tmp_path, monkeypatch) -> Path:
+    """Give the project a local root in ``tmp_path``, without Core."""
+    root = tmp_path / "root"
+    root.mkdir()
+    session = Session(transport=Mock(), identity=Mock())
+    session.project("project").remember({}, str(root))
+    monkeypatch.setattr(session_module, "_session", session)
+    return root
+
+
+@pytest.fixture
+def runtime(project_root, monkeypatch):
     monkeypatch.setattr(Runtime, "_validate_task", lambda self, run: "train")
     return RuntimeFlowerApp("project")
 
 
 @pytest.fixture
 def flwr_args(tmp_path, monkeypatch):
-    """Put in PATH a fake flwr that writes its arguments, one per line, and exits with FLWR_EXIT."""
+    """Put in PATH a fake flwr that writes its arguments, one per line, then its directory, and exits with FLWR_EXIT."""
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     flwr = bin_dir / "flwr"
-    flwr.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$FLWR_ARGS"\nexit "${FLWR_EXIT:-0}"\n')
+    flwr.write_text('#!/bin/sh\nprintf "%s\\n" "$@" "$PWD" > "$FLWR_ARGS"\nexit "${FLWR_EXIT:-0}"\n')
     flwr.chmod(0o755)
     args = tmp_path / "args"
     monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
@@ -58,7 +72,7 @@ def test_run_passes_the_parameters_to_flwr_as_they_are(runtime, flwr_args, monke
 
     runtime.run(_run(GIT_SOURCE, {"model": "it's", "options.num-supernodes": 4}))
 
-    assert flwr_args.read_text().splitlines() == [
+    assert flwr_args.read_text().splitlines()[:-1] == [
         "run",
         "--run-config",
         "model=it's",
@@ -78,3 +92,19 @@ def test_run_leaves_the_run_parameters_unchanged(runtime, flwr_args) -> None:
 
 def test_run_status_has_only_the_state(runtime, flwr_args) -> None:
     assert runtime.run(_run(FAB_SOURCE)) == {"state": "COMPLETED"}
+
+
+@pytest.mark.parametrize("exit_code", ["0", "1"])
+def test_run_works_outside_the_project_root_and_removes_its_directory(
+    runtime, flwr_args, project_root, monkeypatch, exit_code
+) -> None:
+    monkeypatch.setenv("FLWR_EXIT", exit_code)
+
+    try:
+        runtime.run(_run(FAB_SOURCE))
+    except RuntimeError:
+        pass
+
+    run_dir = Path(flwr_args.read_text().splitlines()[-1])
+    assert not run_dir.is_relative_to(project_root)
+    assert not run_dir.exists()
