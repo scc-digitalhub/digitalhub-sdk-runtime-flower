@@ -7,9 +7,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from digitalhub.utils.generic_utils import decode_base64_string
-from digitalhub.utils.git_utils import clone_repository
-from digitalhub.utils.io_utils import write_text
+from digitalhub.plugins import clone_repository, decode_base64_string, write_text
 
 
 def collect_source(root: Path, fab_source: dict) -> bool:

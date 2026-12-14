@@ -6,9 +6,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from digitalhub.utils.exceptions import EntityError
-from digitalhub.utils.generic_utils import encode_source, encode_string
-from digitalhub.utils.uri_utils import has_git_scheme, has_local_scheme
+from digitalhub.plugins import EntityError, encode_source, encode_string, has_git_scheme, has_local_scheme
 
 
 def source_check(**kwargs) -> dict:

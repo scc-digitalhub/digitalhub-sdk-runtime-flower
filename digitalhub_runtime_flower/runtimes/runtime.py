@@ -6,8 +6,7 @@ from __future__ import annotations
 
 import typing
 
-from digitalhub.plugins import Runtime, State
-from digitalhub.utils.logger.logger import get_logger
+from digitalhub.plugins import Runtime, State, get_logger
 
 from digitalhub_runtime_flower.entities._commons.enums import Actions
 from digitalhub_runtime_flower.entities.run.flower_app_train.spec import RunSpecFlowerAppTrain
